@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "Trainer": {
+      "title": "Trainer",
+      "description": "Information about a gym trainer",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "specialty": { "type": "string" },
+        "experience": { "type": "string" },
+        "image": { "type": "string", "description": "Base64 or URL of the trainer's photo" },
+        "description": { "type": "string" },
+        "phone": { "type": "string" }
+      },
+      "required": ["name", "role", "specialty", "experience", "image"]
+    },
+    "Setting": {
+      "title": "Site Settings",
+      "description": "Global website texts and contact information",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "heroDescription": { "type": "string" },
+        "heroImage": { "type": "string" },
+        "aboutText": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "telegram": { "type": "string" },
+        "instagram": { "type": "string" },
+        "address": { "type": "string" },
+        "workingHours": { "type": "string" },
+        "email": { "type": "string" },
+        "mapEmbedUrl": { "type": "string" }
+      }
+    },
+    "Program": {
+      "title": "Training Program",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" }
+      }
+    },
+    "MembershipPlan": {
+      "title": "Membership Plan",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "string" },
+        "period": { "type": "string" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "isPopular": { "type": "boolean" }
+      }
+    },
+    "GalleryImage": {
+      "title": "Gallery Image",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "title": { "type": "string" }
+      }
+    },
+    "NutritionPlan": {
+      "title": "Nutrition Plan",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "goal": { "type": "string" },
+        "description": { "type": "string" },
+        "allowedFoods": { "type": "string" },
+        "avoidFoods": { "type": "string" },
+        "calories": { "type": "string" },
+        "macros": { "type": "string" },
+        "schedule": { "type": "string" },
+        "image": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "goal", "image"]
+    },
+    "WorkoutPlan": {
+      "title": "Workout Plan",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "goal": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "duration": { "type": "string" },
+        "frequency": { "type": "string" },
+        "exercises": { "type": "string" },
+        "technique": { "type": "string" },
+        "mistakes": { "type": "string" },
+        "image": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "goal", "image"]
+    },
+    "DiagnosticRecord": {
+      "title": "Diagnostic Record",
+      "description": "Client body diagnostics and fitness assessment",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fio": { "type": "string" },
+        "gender": { "type": "string" },
+        "height": { "type": "number" },
+        "weight": { "type": "number" },
+        "phone": { "type": "string" },
+        "date": { "type": "string" },
+        "measurements": {
+          "type": "object",
+          "properties": {
+            "chest": { "type": "number" },
+            "waist": { "type": "number" },
+            "belly": { "type": "number" },
+            "thigh": { "type": "number" },
+            "arm": { "type": "number" },
+            "neck": { "type": "number" },
+            "calf": { "type": "number" },
+            "wrist": { "type": "number" }
+          }
+        },
+        "indicators": {
+          "type": "object",
+          "properties": {
+            "bmi": { "type": "string" },
+            "condition": { "type": "string" },
+            "bodyFat": { "type": "string" },
+            "overallScore": { "type": "string" }
+          }
+        },
+        "goals": {
+          "type": "object",
+          "properties": {
+            "fatArea": { "type": "string" },
+            "strengthArea": { "type": "string" },
+            "mainGoal": { "type": "string" }
+          }
+        },
+        "healthStatus": {
+          "type": "object",
+          "properties": {
+            "jointPain": { "type": "string" },
+            "sleep": { "type": "string" },
+            "breathing": { "type": "string" },
+            "wellness": { "type": "string" },
+            "backPain": { "type": "string" },
+            "bloodPressure": { "type": "string" }
+          }
+        },
+        "prepLevel": { "type": "string" },
+        "medicalInfo": {
+          "type": "object",
+          "properties": {
+            "otherIllnesses": { "type": "boolean" },
+            "otherText": { "type": "string" },
+            "healthNotes": { "type": "string" }
+          }
+        },
+        "additionalInfo": {
+          "type": "object",
+          "properties": {
+            "medications": { "type": "string" },
+            "motivation": { "type": "string" },
+            "nutrition": { "type": "string" },
+            "notes": { "type": "string" },
+            "waterIntake": { "type": "string" },
+            "dietType": { "type": "string" },
+            "harmfulHabits": { "type": "string" }
+          }
+        },
+        "trainerNotes": { "type": "string" },
+        "specialNeeds": {
+          "type": "object",
+          "properties": {
+            "needs": { "type": "string" },
+            "extraNotes": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "fio"]
+    },
+    "BodyScannerReport": {
+      "title": "Body Scanner Report",
+      "description": "AI-generated body analysis and recommendations",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "age": { "type": "number" },
+        "gender": { "type": "string" },
+        "height": { "type": "number" },
+        "weight": { "type": "number" },
+        "goal": { "type": "string" },
+        "experience": { "type": "string" },
+        "healthNotes": { "type": "string" },
+        "photos": {
+          "type": "object",
+          "properties": {
+            "front": { "type": "string" },
+            "left": { "type": "string" },
+            "right": { "type": "string" },
+            "back": { "type": "string" }
+          }
+        },
+        "analysis": {
+          "type": "object",
+          "properties": {
+            "summary": { "type": "string" },
+            "strengths": { "type": "array", "items": { "type": "string" } },
+            "weaknesses": { "type": "array", "items": { "type": "string" } },
+            "bodyType": { "type": "string" },
+            "posture": { "type": "string" },
+            "whatNotToDo": { "type": "array", "items": { "type": "string" } },
+            "whatToDo": { "type": "array", "items": { "type": "string" } },
+            "nutrition": { "type": "string" },
+            "workoutPlan": { "type": "string" },
+            "trainerConclusion": { "type": "string" }
+          }
+        },
+        "trainerComment": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "name", "photos", "analysis"]
+    }
+  },
+  "firestore": {
+    "trainers": {
+      "schema": "Trainer",
+      "description": "Collection of gym trainers"
+    },
+    "settings": {
+      "schema": "Setting",
+      "description": "Single document for global settings (id: 'global')"
+    },
+    "programs": {
+      "schema": "Program",
+      "description": "Collection of training programs"
+    },
+    "membership_plans": {
+      "schema": "MembershipPlan",
+      "description": "Collection of subscription plans"
+    },
+    "gallery": {
+      "schema": "GalleryImage",
+      "description": "Collection of gallery images"
+    },
+    "nutrition_plans": {
+      "schema": "NutritionPlan",
+      "description": "Collection of nutrition plans"
+    },
+    "workout_plans": {
+      "schema": "WorkoutPlan",
+      "description": "Collection of workout plans"
+    },
+    "diagnostics": {
+      "schema": "DiagnosticRecord",
+      "description": "Collection of client diagnostic records"
+    },
+    "scanner_reports": {
+      "schema": "BodyScannerReport",
+      "description": "Collection of AI body scanner reports"
+    }
+  }
+}

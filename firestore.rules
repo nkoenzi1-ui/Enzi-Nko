@@ -1,0 +1,140 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helpers
+    function isSignedIn() {
+      return request.auth != null; // Simpler check for now, Google Auth usually handles verification
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == "nkoenzi1@gmail.com"
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Rules for Collections
+    match /test/connection {
+      allow read: if true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprints
+    function isValidTrainer(data) {
+      return data.keys().hasAll(['name', 'role', 'specialty', 'experience', 'image'])
+        && data.name is string && data.name.size() <= 100
+        && data.role is string && data.role.size() <= 100
+        && data.specialty is string && data.specialty.size() <= 200
+        && data.experience is string && data.experience.size() <= 50
+        && data.image is string && data.image.size() <= 5000000; // 5MB limit for Base64
+    }
+
+    function isValidSetting(data) {
+      return data.keys().size() <= 20; // Bound keys
+    }
+
+    function isValidProgram(data) {
+      return data.keys().hasAll(['title', 'description', 'image'])
+        && data.title is string && data.title.size() <= 100
+        && data.description is string && data.description.size() <= 500;
+    }
+
+    function isValidPlan(data) {
+      return data.keys().hasAll(['name', 'price', 'period', 'features'])
+        && data.name is string && data.name.size() <= 100;
+    }
+
+    function isValidDiagnostic(data) {
+      return data.keys().hasAll(['userId', 'fio'])
+        && data.userId == request.auth.uid
+        && data.fio is string && data.fio.size() <= 200;
+    }
+
+    function isValidScannerReport(data) {
+      return data.keys().hasAll(['userId', 'name', 'photos', 'analysis'])
+        && data.userId == request.auth.uid
+        && data.name is string && data.name.size() <= 200;
+    }
+
+    // Rules for Collections
+    match /trainers/{trainerId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidId(trainerId) && isValidTrainer(incoming());
+      allow update: if isSignedIn() && isValidId(trainerId) && isValidTrainer(incoming());
+      allow delete: if isSignedIn();
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow create, update: if isSignedIn() && isValidId(settingId) && isValidSetting(incoming());
+      allow delete: if isSignedIn();
+    }
+
+    match /programs/{programId} {
+      allow read: if true;
+      allow create, update: if isSignedIn() && isValidId(programId) && isValidProgram(incoming());
+      allow delete: if isSignedIn();
+    }
+
+    match /membership_plans/{planId} {
+      allow read: if true;
+      allow create, update: if isSignedIn() && isValidId(planId) && isValidPlan(incoming());
+      allow delete: if isSignedIn();
+    }
+
+    match /gallery/{imageId} {
+      allow read: if true;
+      allow create, update: if isSignedIn() && isValidId(imageId);
+      allow delete: if isSignedIn();
+    }
+
+    match /nutrition_plans/{planId} {
+      allow read: if true;
+      allow create, update: if isSignedIn() && isValidId(planId);
+      allow delete: if isSignedIn();
+    }
+
+    match /workout_plans/{planId} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow read: if isSignedIn();
+      allow write: if false; // Only manageable via console
+    }
+
+    match /diagnostics/{recordId} {
+      allow list: if isAdmin();
+      allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && isValidId(recordId) && isValidDiagnostic(incoming());
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /scanner_reports/{reportId} {
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && isValidId(reportId) && isValidScannerReport(incoming());
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}
